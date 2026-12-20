@@ -1,0 +1,45 @@
+<div class="main-container">
+  <!-- ✅ Toolbar -->
+  <mat-toolbar color="primary" class="topbar relative">
+    <div class="navbar-header">
+      <button mat-icon-button (click)="snav.toggle()" style="vertical-align: bottom;">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <b>
+        <span style="vertical-align: middle;">
+          <mat-icon>storefront</mat-icon>
+        </span>
+      </b>
+
+      <span class="app-title">Cafe Management System</span>
+    </div>
+
+    <span class="flex-spacer"></span>
+
+    <!-- ✅ Header component -->
+    <app-header></app-header>
+  </mat-toolbar>
+
+  <!-- ✅ Sidenav container -->
+  <mat-sidenav-container class="example-sidenav-container">
+    <mat-sidenav
+      #snav
+      id="snav"
+      class="dark-sidebar pl-xs"
+      [mode]="mobileQuery.matches ? 'side' : 'over'"
+      [fixedInViewport]="true"
+      [opened]="mobileQuery.matches"
+      [disableClose]="mobileQuery.matches"
+    >
+      <!-- ✅ Sidebar component -->
+      <app-sidebar></app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="page-wrapper">
+      <div class="page-content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

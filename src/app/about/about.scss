@@ -1,0 +1,400 @@
+
+:host {
+  display: block;
+  color: #493629;
+}
+
+.about-page {
+  background: #fffdf9;
+  overflow: hidden;
+}
+
+/* Common typography */
+
+.section-eyebrow {
+  display: inline-block;
+  color: #a66a3f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+/* Introduction */
+
+.about-intro {
+  max-width: 1100px;
+  margin: auto;
+  padding: 85px 35px 75px;
+  text-align: center;
+
+  h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.12;
+    font-weight: 400;
+    margin: 24px 0;
+    letter-spacing: -2px;
+
+    em {
+      color: #a66a3f;
+      font-weight: 400;
+    }
+  }
+
+  p {
+    max-width: 540px;
+    margin: auto;
+    color: #887766;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
+
+/* Story */
+
+.story-section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 30px 45px 110px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 85px;
+}
+
+.story-image {
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 510px;
+    display: block;
+    object-fit: cover;
+  }
+
+  .image-caption {
+    display: block;
+    margin-top: 12px;
+    color: #927d6b;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+  }
+}
+
+.story-content {
+  h2 {
+    max-width: 450px;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 20px 0 25px;
+  }
+
+  p {
+    color: #806f60;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 17px;
+  }
+}
+
+.signature {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  span {
+    font-size: 12px;
+    color: #947e6c;
+  }
+
+  strong {
+    font-family: Georgia, serif;
+    color: #a66a3f;
+    font-size: 25px;
+    font-style: italic;
+  }
+}
+
+/* Philosophy */
+
+.philosophy-section {
+  background: #f4eee7;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.philosophy-image {
+  min-height: 570px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+}
+
+.philosophy-content {
+  padding: 90px clamp(35px, 8vw, 110px);
+  align-self: center;
+
+  h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 4vw, 49px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 20px 0;
+  }
+
+  p {
+    color: #806f60;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 18px;
+  }
+
+  blockquote {
+    margin: 35px 0 0;
+    padding-left: 20px;
+    border-left: 2px solid #a66a3f;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 1.6;
+    font-style: italic;
+    color: #765137;
+  }
+}
+
+/* Values */
+
+.values-section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 100px 35px 110px;
+}
+
+.values-heading {
+  text-align: center;
+  margin-bottom: 55px;
+
+  h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 42px;
+    margin-top: 15px;
+  }
+}
+
+.values-list {
+  border-top: 1px solid #e8ded3;
+}
+
+.value-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 25px;
+  padding: 30px 15px;
+  border-bottom: 1px solid #e8ded3;
+  align-items: start;
+
+  .value-number {
+    color: #b17a50;
+    font-family: Georgia, serif;
+    font-size: 28px;
+  }
+
+  h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: #887766;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0;
+  }
+}
+
+/* Atmosphere */
+
+.atmosphere-section {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  background: #493629;
+  color: white;
+}
+
+.atmosphere-text {
+  align-self: center;
+  padding: 75px clamp(30px, 7vw, 100px);
+
+  .section-eyebrow {
+    color: #e2b88f;
+  }
+
+  h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 23px 0;
+  }
+
+  p {
+    color: #e0d1c4;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 30px;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #e8c39f;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #a66a3f;
+    padding-bottom: 8px;
+  }
+}
+
+.atmosphere-image {
+  min-height: 490px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+}
+
+/* Closing */
+
+.about-closing {
+  text-align: center;
+  padding: 85px 25px 95px;
+  background: #f4eee7;
+
+  > span {
+    color: #a66a3f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+  }
+
+  h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 54px);
+    line-height: 1.2;
+    font-weight: 400;
+    margin: 20px 0;
+  }
+
+  p {
+    color: #887766;
+    font-size: 13px;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .story-section {
+    gap: 40px;
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .story-image img {
+    height: 420px;
+  }
+
+  .philosophy-content {
+    padding: 55px 35px;
+  }
+
+  .philosophy-image {
+    min-height: 500px;
+  }
+
+  .atmosphere-text {
+    padding: 50px 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .about-intro {
+    padding: 65px 22px 50px;
+
+    h1 {
+      letter-spacing: -1px;
+    }
+  }
+
+  .story-section {
+    grid-template-columns: 1fr;
+    padding: 15px 22px 65px;
+    gap: 35px;
+  }
+
+  .story-image img {
+    height: 350px;
+  }
+
+  .philosophy-section {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy-image {
+    min-height: 0;
+    height: 320px;
+  }
+
+  .philosophy-content {
+    padding: 55px 25px 65px;
+  }
+
+  .values-section {
+    padding: 70px 22px;
+  }
+
+  .values-heading h2 {
+    font-size: 34px;
+  }
+
+  .value-item {
+    grid-template-columns: 55px 1fr;
+    gap: 12px;
+    padding: 25px 5px;
+
+    h3 {
+      font-size: 21px;
+    }
+  }
+
+  .atmosphere-section {
+    grid-template-columns: 1fr;
+  }
+
+  .atmosphere-image {
+    min-height: 0;
+    height: 300px;
+  }
+
+  .about-closing {
+    padding: 65px 20px;
+  }
+}

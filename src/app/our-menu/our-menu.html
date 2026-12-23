@@ -1,0 +1,128 @@
+
+<section class="menu-hero">
+  <div class="menu-hero-overlay"></div>
+
+  <div class="menu-hero-content">
+    <span class="eyebrow">FRESHLY MADE, ALWAYS DELICIOUS</span>
+    <h1>Our Menu</h1>
+    <p>Good food. Great coffee. Beautiful moments.</p>
+    <span class="breadcrumb">Home / Our Menu</span>
+  </div>
+</section>
+
+<section class="menu-section">
+
+  <div class="section-heading">
+    <span class="section-label">EXPLORE OUR FLAVOURS</span>
+
+    @if (searchQuery) {
+      <h2>Search Results</h2>
+      <p>Showing results for "{{ searchQuery }}"</p>
+    } @else {
+      <h2>Something for Every Craving</h2>
+      <p>Discover your favourites, freshly prepared with love.</p>
+    }
+  </div>
+
+  <!-- Search results info -->
+  @if (searchQuery) {
+    <div class="search-results-info">
+      <span>
+        {{ filteredItems.length }}
+        {{ filteredItems.length === 1 ? 'item' : 'items' }} found
+      </span>
+
+      <button class="clear-search" (click)="clearSearch()">
+        <mat-icon>close</mat-icon>
+        Clear Search
+      </button>
+    </div>
+  }
+
+  <!-- Categories -->
+  <div class="category-list">
+    @for (category of categories; track category) {
+      <button
+        class="category-button"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <!-- Products -->
+  @if (filteredItems.length > 0) {
+
+    <div class="menu-grid">
+      @for (item of filteredItems; track item.id) {
+        <article class="menu-card" [id]="'product-' + item.id">
+
+          <div class="product-image">
+            <img [src]="item.image" [alt]="item.name" loading="lazy">
+
+            @if (item.tag) {
+              <span class="product-tag">{{ item.tag }}</span>
+            }
+
+            <button class="favorite-button" aria-label="Add to favorites">
+              <mat-icon>favorite_border</mat-icon>
+            </button>
+          </div>
+
+          <div class="product-content">
+            <span class="product-category">{{ item.category }}</span>
+
+            <h3>{{ item.name }}</h3>
+
+            <p>{{ item.description }}</p>
+
+            <div class="product-footer">
+              <span class="product-price">₹{{ item.price }}</span>
+
+              <button class="add-button" (click)="addToCart(item)">
+                <mat-icon>add</mat-icon>
+                Add
+              </button>
+            </div>
+          </div>
+
+        </article>
+      }
+    </div>
+
+  } @else {
+
+    <!-- Empty state -->
+    <div class="empty-search">
+      <div class="empty-search-icon">
+        <mat-icon>search_off</mat-icon>
+      </div>
+
+      <h3>No delicious matches found!</h3>
+
+      <p>
+        We couldn't find anything matching
+        "{{ searchQuery || selectedCategory }}".
+        Try another search or explore our full menu.
+      </p>
+
+      <button class="browse-menu-button" (click)="clearSearch()">
+        Explore Full Menu
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+
+  }
+
+</section>
+
+<section class="menu-bottom">
+  <div>
+    <span>MADE WITH LOVE, SERVED WITH JOY</span>
+    <h2>Every cup tells a story.</h2>
+    <p>Come in, take a seat and make yourself at home.</p>
+  </div>
+
+  <mat-icon>local_cafe</mat-icon>
+</section>

@@ -1,45 +1,51 @@
 <div class="main-container">
-  <!-- ✅ Toolbar -->
-  <mat-toolbar color="primary" class="topbar relative">
-    <div class="navbar-header">
-      <button mat-icon-button (click)="snav.toggle()" style="vertical-align: bottom;">
-        <mat-icon>menu</mat-icon>
-      </button>
 
-      <b>
-        <span style="vertical-align: middle;">
-          <mat-icon>storefront</mat-icon>
-        </span>
-      </b>
+  <!-- Website Navbar -->
 
-      <span class="app-title">Cafe Management System</span>
-    </div>
+  <mat-toolbar class="topbar">
+
+    <!-- Brand -->
+    <a class="navbar-brand" routerLink="/home">
+      <div class="brand-icon">
+        <mat-icon>local_cafe</mat-icon>
+      </div>
+
+      <span class="app-title">
+        Caffeine & Co.
+        <small>COFFEE · FOOD · MOMENTS</small>
+      </span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="main-navigation">
+      <a routerLink="/home" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      <a routerLink="/best-seller" routerLinkActive="active-link">
+        Best Sellers
+      </a>
+
+      <a routerLink="/our-menu" routerLinkActive="active-link">
+        Our Menu
+      </a>
+
+      <a routerLink="/about" routerLinkActive="active-link">
+        About Us
+      </a>
+    </nav>
 
     <span class="flex-spacer"></span>
 
-    <!-- ✅ Header component -->
-    <app-header></app-header>
+    <!-- Search, Cart and Account -->
+    <div class="navbar-right">
+
+      <app-header></app-header>
+
+    </div>
+
   </mat-toolbar>
 
-  <!-- ✅ Sidenav container -->
-  <mat-sidenav-container class="example-sidenav-container">
-    <mat-sidenav
-      #snav
-      id="snav"
-      class="dark-sidebar pl-xs"
-      [mode]="mobileQuery.matches ? 'side' : 'over'"
-      [fixedInViewport]="true"
-      [opened]="mobileQuery.matches"
-      [disableClose]="mobileQuery.matches"
-    >
-      <!-- ✅ Sidebar component -->
-      <app-sidebar></app-sidebar>
-    </mat-sidenav>
-
-    <mat-sidenav-content class="page-wrapper">
-      <div class="page-content">
-        <router-outlet></router-outlet>
-      </div>
-    </mat-sidenav-content>
-  </mat-sidenav-container>
-</div>
+  <main class="page-wrapper">
+    <router-outlet></router-outlet>
+  </main>

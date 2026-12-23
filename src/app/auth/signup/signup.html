@@ -1,0 +1,302 @@
+
+<div class="auth-page">
+
+    <div class="auth-container">
+
+        <a routerLink="/home" class="back-home">
+            <mat-icon>arrow_back</mat-icon>
+            Back to Home
+        </a>
+
+        <!-- Left Welcome Panel -->
+        <div class="auth-visual">
+
+            <div class="visual-overlay"></div>
+
+            <div class="visual-content">
+
+                <div class="visual-brand">
+                    <mat-icon>local_cafe</mat-icon>
+                    <span><strong>Caffeine & Co.</strong></span>
+                </div>
+
+                <div class="visual-message">
+                    <span class="visual-eyebrow">A LITTLE MOMENT OF JOY</span>
+
+                    <h1>
+                        Good coffee.<br>
+                        Great company.<br>
+                        <span>Beautiful moments.</span>
+                    </h1>
+
+                    <p>
+                        Join our cafe community and make every visit
+                        a little more special.
+                    </p>
+                </div>
+
+                <div class="visual-footer">
+                    <mat-icon>favorite</mat-icon>
+                    <span>Made with love, served with joy.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Signup Form -->
+        <div class="auth-form-section">
+
+            <div class="auth-form-content">
+
+                <div class="mobile-brand">
+                    <mat-icon>local_cafe</mat-icon>
+                    <span>Cafe <strong>Management</strong></span>
+                </div>
+
+                <div class="auth-heading">
+                    <span class="welcome-label">JOIN OUR CAFE</span>
+                    <h2>Create your account</h2>
+                    <p>Start your delightful cafe experience with us.</p>
+                </div>
+
+                <form
+                    [formGroup]="signupForm"
+                    (ngSubmit)="onSignup()"
+                    novalidate>
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+
+                        <div class="input-wrapper">
+                            <mat-icon>person_outline</mat-icon>
+
+                            <input
+                                id="name"
+                                type="text"
+                                formControlName="name"
+                                placeholder="Enter your full name"
+                                autocomplete="name">
+                        </div>
+
+                        @if (
+                            signupForm.get('name')?.touched &&
+                            signupForm.get('name')?.invalid
+                        ) {
+                            <small class="error">
+                                @if (signupForm.get('name')?.hasError('required')) {
+                                    Full name is required.
+                                } @else {
+                                    Please enter at least 3 characters.
+                                }
+                            </small>
+                        }
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <div class="input-wrapper">
+                            <mat-icon>mail_outline</mat-icon>
+
+                            <input
+                                id="email"
+                                type="email"
+                                formControlName="email"
+                                placeholder="Enter your email"
+                                autocomplete="email">
+                        </div>
+
+                        @if (
+                            signupForm.get('email')?.touched &&
+                            signupForm.get('email')?.invalid
+                        ) {
+                            <small class="error">
+                                @if (signupForm.get('email')?.hasError('required')) {
+                                    Email address is required.
+                                } @else {
+                                    Please enter a valid email address.
+                                }
+                            </small>
+                        }
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+
+                        <div class="input-wrapper">
+                            <mat-icon>phone</mat-icon>
+
+                            <input
+                                id="phone"
+                                type="tel"
+                                maxlength="10"
+                                formControlName="phone"
+                                placeholder="Enter 10-digit mobile number"
+                                autocomplete="tel"
+                                inputmode="numeric">
+                        </div>
+
+                        @if (
+                            signupForm.get('phone')?.touched &&
+                            signupForm.get('phone')?.invalid
+                        ) {
+                            <small class="error">
+                                @if (signupForm.get('phone')?.hasError('required')) {
+                                    Phone number is required.
+                                } @else {
+                                    Enter a valid 10-digit mobile number.
+                                }
+                            </small>
+                        }
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+                            <mat-icon>lock_outline</mat-icon>
+
+                            <input
+                                id="password"
+                                [type]="hidePassword ? 'password' : 'text'"
+                                formControlName="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password">
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                (click)="hidePassword = !hidePassword"
+                                [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+
+                                <mat-icon>
+                                    {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                                </mat-icon>
+
+                            </button>
+                        </div>
+
+                        @if (
+                            signupForm.get('password')?.touched &&
+                            signupForm.get('password')?.invalid
+                        ) {
+                            <small class="error">
+                                @if (signupForm.get('password')?.hasError('required')) {
+                                    Password is required.
+                                } @else {
+                                    Password must contain at least 8 characters.
+                                }
+                            </small>
+                        }
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="input-wrapper">
+                            <mat-icon>lock_outline</mat-icon>
+
+                            <input
+                                id="confirmPassword"
+                                [type]="hideConfirmPassword ? 'password' : 'text'"
+                                formControlName="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password">
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                (click)="hideConfirmPassword = !hideConfirmPassword"
+                                [attr.aria-label]="hideConfirmPassword ? 'Show password' : 'Hide password'">
+
+                                <mat-icon>
+                                    {{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}
+                                </mat-icon>
+
+                            </button>
+                        </div>
+
+                        @if (
+                            signupForm.get('confirmPassword')?.touched &&
+                            signupForm.get('confirmPassword')?.hasError('required')
+                        ) {
+                            <small class="error">
+                                Please confirm your password.
+                            </small>
+                        }
+
+                        @if (
+                            signupForm.get('confirmPassword')?.touched &&
+                            signupForm.get('confirmPassword')?.value &&
+                            signupForm.hasError('passwordMismatch')
+                        ) {
+                            <small class="error">
+                                Passwords do not match.
+                            </small>
+                        }
+                    </div>
+
+                    <!-- Success Message -->
+                    @if (successMessage) {
+                        <small class="success" role="status">
+                            {{ successMessage }}
+                        </small>
+                    }
+
+                    <!-- Error Message -->
+                    @if (errorMessage) {
+                        <small class="error" role="alert">
+                            {{ errorMessage }}
+                        </small>
+                    }
+
+                    <!-- Submit -->
+                    <button
+                        type="submit"
+                        class="auth-button"
+                        [disabled]="loading">
+
+                        <span>
+                            {{ loading ? 'Creating Account...' : 'Create Account' }}
+                        </span>
+
+                        <mat-icon>
+                            {{ loading ? 'hourglass_empty' : 'arrow_forward' }}
+                        </mat-icon>
+
+                    </button>
+
+                </form>
+
+                <!-- Login Link -->
+                <div class="auth-switch">
+                    Already have an account?
+                    <a routerLink="/login">Login</a>
+                </div>
+
+                <!-- Admin Login -->
+                <div class="admin-login-link">
+                    <mat-icon>admin_panel_settings</mat-icon>
+                    <span>Are you an administrator?</span>
+                    <a routerLink="/admin-login">Admin Login</a>
+                </div>
+
+                <!-- Footer -->
+                <div class="auth-footer">
+                    <mat-icon>coffee</mat-icon>
+                    <span>Fresh experiences, served with love.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

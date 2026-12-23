@@ -1,0 +1,254 @@
+<div class="checkout-page">
+
+    <!-- Page Heading -->
+    <div class="checkout-heading">
+        <span class="eyebrow">ALMOST THERE</span>
+        <h1>Complete Your Order</h1>
+        <p>Freshly prepared favourites, delivered to your doorstep.</p>
+
+        <a routerLink="/cart" class="back-cart">
+            <mat-icon>arrow_back</mat-icon>
+            Back to Cart
+        </a>
+    </div>
+
+    @if (cartItems$ | async; as items) {
+
+    @if (items.length > 0) {
+
+    <div class="checkout-layout">
+
+        <!-- LEFT: DELIVERY AND PAYMENT -->
+        <div class="checkout-main">
+
+            <!-- Delivery Details -->
+            <section class="checkout-card">
+
+                <div class="section-heading">
+                    <span class="section-icon">
+                        <mat-icon>location_on</mat-icon>
+                    </span>
+
+                    <div>
+                        <h2>Delivery Details</h2>
+                        <p>Where should we deliver your order?</p>
+                    </div>
+                </div>
+
+                <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" formControlName="fullName" placeholder="Enter your full name">
+
+                            @if (checkoutForm.get('fullName')?.touched &&
+                            checkoutForm.get('fullName')?.invalid) {
+                            <small class="error">Please enter your name.</small>
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" maxlength="10" formControlName="phone"
+                                placeholder="10-digit mobile number">
+
+                            @if (checkoutForm.get('phone')?.touched &&
+                            checkoutForm.get('phone')?.invalid) {
+                            <small class="error">Enter a valid 10-digit mobile number.</small>
+                            }
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Email Address *</label>
+                            <input type="email" formControlName="email" placeholder="Enter your email address">
+
+                            @if (checkoutForm.get('email')?.touched &&
+                            checkoutForm.get('email')?.invalid) {
+                            <small class="error">Enter a valid email address.</small>
+                            }
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Complete Address *</label>
+                            <textarea rows="3" formControlName="address" placeholder="House number, street, area...">
+                  </textarea>
+
+                            @if (checkoutForm.get('address')?.touched &&
+                            checkoutForm.get('address')?.invalid) {
+                            <small class="error">Delivery address is required.</small>
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <label>City *</label>
+                            <input type="text" formControlName="city" placeholder="Your city">
+                        </div>
+
+                        <div class="form-group">
+                            <label>PIN Code *</label>
+                            <input type="text" maxlength="6" formControlName="pincode" placeholder="6-digit PIN code">
+
+                            @if (checkoutForm.get('pincode')?.touched &&
+                            checkoutForm.get('pincode')?.invalid) {
+                            <small class="error">Enter a valid 6-digit PIN code.</small>
+                            }
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Landmark (Optional)</label>
+                            <input type="text" formControlName="landmark" placeholder="Nearby landmark">
+                        </div>
+
+                    </div>
+
+                    <!-- Payment -->
+                    <div class="payment-section">
+
+                        <div class="section-heading">
+                            <span class="section-icon">
+                                <mat-icon>payments</mat-icon>
+                            </span>
+
+                            <div>
+                                <h2>Payment Method</h2>
+                                <p>Choose how you would like to pay.</p>
+                            </div>
+                        </div>
+
+                        <label class="payment-option" [class.selected]="selectedPayment === 'cod'">
+
+                            <input type="radio" name="payment" value="cod" [checked]="selectedPayment === 'cod'"
+                                (change)="selectedPayment = 'cod'">
+
+                            <span class="payment-icon">
+                                <mat-icon>payments</mat-icon>
+                            </span>
+
+                            <span class="payment-details">
+                                <strong>Cash on Delivery</strong>
+                                <small>Pay when your order arrives.</small>
+                            </span>
+
+                            <mat-icon class="payment-check">check_circle</mat-icon>
+                        </label>
+
+                        <label class="payment-option" [class.selected]="selectedPayment === 'online'">
+
+                            <input type="radio" name="payment" value="online" [checked]="selectedPayment === 'online'"
+                                (change)="selectedPayment = 'online'">
+
+                            <span class="payment-icon">
+                                <mat-icon>account_balance</mat-icon>
+                            </span>
+
+                            <span class="payment-details">
+                                <strong>Online Payment</strong>
+                                <small>UPI, debit card or credit card.</small>
+                            </span>
+
+                            <mat-icon class="payment-check">check_circle</mat-icon>
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="place-order-button">
+                        Place Order
+                        <mat-icon>arrow_forward</mat-icon>
+                    </button>
+
+                    <p class="secure-note">
+                        <mat-icon>lock</mat-icon>
+                        Your checkout details are handled securely.
+                    </p>
+
+                </form>
+            </section>
+        </div>
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <aside class="order-summary">
+
+            <div class="summary-heading">
+                <h2>Your Order</h2>
+                <span>{{ items.length }} items</span>
+            </div>
+
+            <div class="summary-items">
+
+                @for (item of items; track item.id) {
+                <div class="summary-product">
+
+                    <img [src]="item.image" [alt]="item.name">
+
+                    <div class="product-info">
+                        <strong>{{ item.name }}</strong>
+                        <small>Qty: {{ item.quantity }}</small>
+                    </div>
+
+                    <strong class="product-price">
+                        ₹{{ item.price * item.quantity }}
+                    </strong>
+
+                </div>
+                }
+
+            </div>
+
+            <div class="price-breakdown">
+
+                <div>
+                    <span>Subtotal</span>
+                    <strong>₹{{ subtotal.toFixed(2) }}</strong>
+                </div>
+
+                <div>
+                    <span>CGST (2.5%)</span>
+                    <strong>₹{{ cgst.toFixed(2) }}</strong>
+                </div>
+
+                <div>
+                    <span>SGST (2.5%)</span>
+                    <strong>₹{{ sgst.toFixed(2) }}</strong>
+                </div>
+
+                <div>
+                    <span>Delivery Charge</span>
+                    <strong>₹{{ deliveryCharge.toFixed(2) }}</strong>
+                </div>
+
+                <div class="grand-total">
+                    <span>Final Amount</span>
+                    <strong>₹{{ total.toFixed(2) }}</strong>
+                </div>
+
+            </div>
+
+            <div class="summary-note">
+                <mat-icon>local_cafe</mat-icon>
+                <p>Great taste is just around the corner!</p>
+            </div>
+
+            <a routerLink="/our-menu" class="continue-shopping">
+                Continue Shopping
+            </a>
+
+        </aside>
+
+    </div>
+
+    } @else {
+
+    <div class="empty-checkout">
+        <mat-icon>shopping_bag</mat-icon>
+        <h2>Your cart is empty</h2>
+        <p>Add something delicious before checking out.</p>
+        <a routerLink="/our-menu">Explore Our Menu</a>
+    </div>
+
+    }
+
+    }
+
+</div>

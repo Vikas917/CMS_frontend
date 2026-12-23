@@ -1,0 +1,181 @@
+
+<div class="auth-page">
+
+    <a routerLink="/home" class="back-home">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Home
+    </a>
+
+    <div class="auth-card">
+
+        <!-- Left Welcome Section -->
+        <div class="auth-visual">
+            <div class="visual-overlay"></div>
+
+            <div class="visual-content">
+                <div class="visual-brand">
+                    <mat-icon>local_cafe</mat-icon>
+                    <span>Cafe <strong>Management</strong></span>
+                </div>
+
+                <div class="visual-message">
+                    <span class="welcome-label">WELCOME BACK</span>
+                    <h1>Your favourite coffee is just a moment away.</h1>
+                    <p>
+                        Sign in to explore our menu, discover your favourites
+                        and enjoy every little moment with us.
+                    </p>
+                </div>
+
+                <div class="visual-bottom">
+                    <mat-icon>favorite</mat-icon>
+                    Made with love, served with passion.
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Login Form -->
+        <div class="auth-form-section">
+
+            <div class="auth-form-content">
+
+                <div class="mobile-brand">
+                    <mat-icon>local_cafe</mat-icon>
+                    <span><strong>Caffeine & Co.</strong></span>
+                </div>
+
+                <div class="auth-heading">
+                    <span class="welcome-label">WELCOME BACK</span>
+                    <h2>Login to your account</h2>
+                    <p>Good to see you again! Please enter your details.</p>
+                </div>
+
+                <form [formGroup]="loginForm" (ngSubmit)="onLogin()" novalidate>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <div class="input-wrapper">
+                            <mat-icon>mail_outline</mat-icon>
+
+                            <input
+                                id="email"
+                                type="email"
+                                formControlName="email"
+                                placeholder="Enter your email"
+                                autocomplete="email">
+                        </div>
+
+                        @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+                            <small class="error">
+                                @if (loginForm.get('email')?.hasError('required')) {
+                                    Email address is required.
+                                } @else {
+                                    Please enter a valid email address.
+                                }
+                            </small>
+                        }
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+                            <mat-icon>lock_outline</mat-icon>
+
+                            <input
+                                id="password"
+                                [type]="hidePassword ? 'password' : 'text'"
+                                formControlName="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password">
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                (click)="hidePassword = !hidePassword"
+                                [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+
+                                <mat-icon>
+                                    {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                                </mat-icon>
+                            </button>
+                        </div>
+
+                        @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+                            <small class="error">
+                                @if (loginForm.get('password')?.hasError('required')) {
+                                    Password is required.
+                                } @else {
+                                    Password must contain at least 6 characters.
+                                }
+                            </small>
+                        }
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a routerLink="/forgot-password" class="forgot-link">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <!-- API Messages -->
+                    @if (successMessage) {
+                        <small class="success" role="status">
+                            {{ successMessage }}
+                        </small>
+                    }
+
+                    @if (errorMessage) {
+                        <small class="error" role="alert">
+                            {{ errorMessage }}
+                        </small>
+                    }
+
+                    <!-- Submit -->
+                    <button
+                        type="submit"
+                        class="auth-button"
+                        [disabled]="loading">
+
+                        <span>
+                            {{ loading ? 'Signing In...' : 'Login' }}
+                        </span>
+
+                        <mat-icon>
+                            {{ loading ? 'hourglass_empty' : 'arrow_forward' }}
+                        </mat-icon>
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Don't have an account?
+                    <a routerLink="/signup">Create Account</a>
+                </div>
+
+                <div class="admin-login-link">
+                    <mat-icon>admin_panel_settings</mat-icon>
+                    <span>Are you an administrator?</span>
+                    <a routerLink="/admin-login">Admin Login</a>
+                </div>
+
+                <div class="auth-footer">
+                    <mat-icon>coffee</mat-icon>
+                    Fresh experiences, served with love.
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

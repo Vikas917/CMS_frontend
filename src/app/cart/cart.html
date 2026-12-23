@@ -1,0 +1,131 @@
+<section class="cart-page">
+
+    <div class="cart-heading">
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h1>Shopping <span>Cart</span></h1>
+        <p>Your favourite café treats, all in one place.</p>
+    </div>
+
+    @if (cartItems$ | async; as cartItems) {
+
+    @if (cartItems.length > 0) {
+
+    <div class="cart-layout">
+
+        <div class="cart-products">
+
+            <div class="cart-list-heading">
+                <h2>Your Items ({{ itemCount }})</h2>
+                <button class="clear-button" (click)="clearCart()">
+                    Clear Cart
+                </button>
+            </div>
+
+            @for (item of cartItems; track item.id) {
+
+            <article class="cart-item">
+
+                <img [src]="item.image" [alt]="item.name">
+
+                <div class="item-details">
+                    <span class="item-category">{{ item.category }}</span>
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.description }}</p>
+                    <strong class="item-price">₹{{ item.price }}</strong>
+                </div>
+
+                <div class="item-actions">
+
+                    <div class="quantity-control">
+                        <button (click)="decrease(item.id)">
+                            <mat-icon>remove</mat-icon>
+                        </button>
+
+                        <span>{{ item.quantity }}</span>
+
+                        <button (click)="increase(item.id)">
+                            <mat-icon>add</mat-icon>
+                        </button>
+                    </div>
+
+                    <strong class="item-subtotal">
+                        ₹{{ item.price * item.quantity }}
+                    </strong>
+
+                    <button class="remove-button" (click)="remove(item.id)">
+                        <mat-icon>delete_outline</mat-icon>
+                        Remove
+                    </button>
+
+                </div>
+
+            </article>
+
+            }
+
+            <a routerLink="/our-menu" class="continue-shopping">
+                <mat-icon>arrow_back</mat-icon>
+                Continue Shopping
+            </a>
+
+        </div>
+
+        <aside class="order-summary">
+            <span class="eyebrow">YOUR ORDER</span>
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Items ({{ itemCount }})</span>
+                <strong>₹{{ subtotal.toFixed(2) }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>CGST (2.5%)</span>
+                <strong>₹{{ cgst.toFixed(2) }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>SGST (2.5%)</span>
+                <strong>₹{{ sgst.toFixed(2) }}</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+                <span>Final Total</span>
+                <strong>₹{{ total.toFixed(2) }}</strong>
+            </div>
+
+            <button class="checkout-button" routerLink="/checkout">
+                Proceed to Checkout
+                <mat-icon>arrow_forward</mat-icon>
+            </button>
+
+            <p class="checkout-note">Inclusive of CGST and SGST.</p>
+        </aside>
+
+    </div>
+
+    } @else {
+
+    <div class="empty-cart">
+
+        <div class="empty-icon">
+            <mat-icon>shopping_bag</mat-icon>
+        </div>
+
+        <h2>Your cart is feeling a little empty!</h2>
+        <p>Looks like you haven't added anything delicious yet.</p>
+
+        <a routerLink="/our-menu" class="shop-button">
+            Explore Our Menu
+            <mat-icon>arrow_forward</mat-icon>
+        </a>
+
+    </div>
+
+    }
+
+    }
+
+</section>

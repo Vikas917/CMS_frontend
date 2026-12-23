@@ -1,84 +1,115 @@
-<div style="margin-top: 20px;">
-    <div class="container">
-        <div class="text-center">
-            <h2 class="section-heading text-uppercase">Best Seller</h2>
-        </div>
-        <ul class="timeline">
-            <li><a href="../../assets/img/1.jpg" target="_blank">
-                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="../../assets/img/1.jpg"
-                            alt="..." /></div>
-                </a>
-                <div class="timeline-panel">
-                    <div class="timeline-heading">
-                        <h4>Pizza</h4>
-                    </div>
-                    <div class="timeline-body">
-                        <p class="text-muted">Pizza is an Italian dish consisting of a usually round, flattened base of
-                            leavened wheat-based dough topped with tomatoes, cheese, and often various other
-                            ingredients, which is then baked at a high temperature, traditionally in a wood-fired oven.
-                            A small pizza is sometimes called a pizzetta.</p>
-                    </div>
-                </div>
-            </li>
-            <li class="timeline-inverted">
-                <a href="../../assets/img/2.jpg" target="_blank">
-                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="../../assets/img/2.jpg"
-                            alt="..." /></div>
-                </a>
-                <div class="timeline-panel">
-                    <div class="timeline-heading">
-                        <h4>Biryani</h4>
-                    </div>
-                    <div class="timeline-body">
-                        <p class="text-muted">Biryani is a mixed rice dish. It is made with Indian spices, rice, and
-                            meat usually that of chicken, fish, and sometimes, in addition, eggs or vegetables such as
-                            potatoes in certain regional varieties.</p>
-                    </div>
-                </div>
-            </li>
-            <li>
-                <a href="../../assets/img/3.jpg" target="_blank">
-                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="../../assets/img/3.jpg"
-                            alt="..." /></div>
-                </a>
-                <div class="timeline-panel">
-                    <div class="timeline-heading">
-                        <h4>Pasta</h4>
-                    </div>
-                    <div class="timeline-body">
-                        <p class="text-muted">Pasta is a type of food typically made from an unleavened dough of wheat
-                            flour mixed with water or eggs, and formed into sheets or other shapes, then cooked by
-                            boiling or baking.</p>
-                    </div>
-                </div>
-            </li>
-            <li class="timeline-inverted">
-                <a href="../../assets/img/4.jpg" target="_blank">
-                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="../../assets/img/4.jpg"
-                            alt="..." /></div>
-                </a>
-                <div class="timeline-panel">
-                    <div class="timeline-heading">
-                        <h4>Molten chocolate cake</h4>
-                    </div>
-                    <div class="timeline-body">
-                        <p class="text-muted">Molten chocolate cake is a popular dessert that combines the elements of a
-                            chocolate cake and a soufflé. Its name derives from the dessert's liquid chocolate center,
-                            and it is also known as chocolate moelleux, chocolate lava cake, or simply lava cake.</p>
-                    </div>
-                </div>
-            </li>
-            <li class="timeline-inverted">
-                <div class="timeline-image">
-                    <h4>
-                        Be Part
-                        <br />
-                        Of Our
-                        <br />
-                        Cafe!
-                    </h4>
-                </div>
-            </li>
-        </ul>
+<section class="best-seller-page">
+
+  <!-- Page introduction -->
+  <div class="page-intro">
+    <div class="intro-content">
+      <span class="eyebrow">LOVED BY OUR CUSTOMERS</span>
+      <h1>Our <span>Best Sellers</span></h1>
+      <p>
+        The flavours people come back for. Discover the café favourites
+        that make every visit special.
+      </p>
     </div>
-</div>
+
+    <div class="intro-note">
+      <mat-icon>favorite</mat-icon>
+      <span>Made with love. Ordered again and again.</span>
+    </div>
+  </div>
+
+  <!-- Featured bestseller -->
+  <section class="featured-section">
+    <div class="featured-image">
+      <img
+        src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1200"
+        alt="Freshly prepared farmhouse pizza"
+      />
+      <span class="featured-label">CUSTOMER FAVOURITE</span>
+    </div>
+
+    <div class="featured-content">
+      <span class="eyebrow">THE ONE EVERYONE LOVES</span>
+      <h2>Good food.<br />Great memories.</h2>
+      <p>
+        From the first bite to the last, our most-loved dishes are
+        prepared with fresh ingredients and plenty of flavour.
+      </p>
+
+      <div class="featured-details">
+        <span><mat-icon>star</mat-icon> Customer favourite</span>
+        <span><mat-icon>restaurant</mat-icon> Freshly prepared</span>
+      </div>
+
+      <a routerLink="/our-menu" class="explore-button">
+        Explore Our Menu
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+  </section>
+
+  <!-- Product collection -->
+  <section class="collection-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">THE CROWD PLEASERS</span>
+        <h2>Popular for a reason<span>.</span></h2>
+      </div>
+
+      <a routerLink="/our-menu" class="view-menu-link">
+        View full menu <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+
+    <div class="bestseller-grid">
+
+      @for (item of bestSellers; track item.id) {
+        <article class="product-card">
+
+          <div class="product-image">
+            <img [src]="item.image" [alt]="item.name" />
+
+            <span class="product-tag">
+              <mat-icon>favorite</mat-icon>
+              {{ item.tag }}
+            </span>
+
+            <span class="product-number">
+              0{{ item.id }}
+            </span>
+          </div>
+
+          <div class="product-info">
+            <span class="product-category">{{ item.category }}</span>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+
+            <div class="product-bottom">
+              <span class="product-price">₹{{ item.price }}</span>
+
+              <a routerLink="/our-menu" class="order-link">
+                Order now <mat-icon>arrow_forward</mat-icon>
+              </a>
+            </div>
+          </div>
+
+        </article>
+      }
+
+    </div>
+  </section>
+
+  <!-- Closing banner -->
+  <section class="closing-banner">
+    <div>
+      <span class="eyebrow">A LITTLE SOMETHING FOR EVERYONE</span>
+      <h2>Your next favourite is waiting.</h2>
+      <p>Explore the complete menu and find something you'll love.</p>
+    </div>
+
+    <a routerLink="/our-menu" class="closing-button">
+      Discover Our Menu <mat-icon>arrow_forward</mat-icon>
+    </a>
+  </section>
+
+</section>

@@ -1,0 +1,260 @@
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <mat-icon>local_cafe</mat-icon>
+      </div>
+      <div>
+        <h2>Caffeine <span>& Co.</span></h2>
+        <small>ADMIN PANEL</small>
+      </div>
+    </div>
+
+    <div class="sidebar-label">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+
+      <a class="nav-item">
+        <mat-icon>shopping_bag</mat-icon>
+        <span>Orders</span>
+      </a>
+
+      <a class="nav-item">
+        <mat-icon>restaurant_menu</mat-icon>
+        <span>Products</span>
+      </a>
+
+      <a class="nav-item" routerLink="/admin-customers" routerLinkActive="active">
+        <mat-icon>how_to_reg</mat-icon>
+        <span>Customer Approvals</span>
+      </a>
+
+      <a class="nav-item">
+        <mat-icon>bar_chart</mat-icon>
+        <span>Analytics</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="admin-profile">
+        <div class="profile-avatar">A</div>
+        <div class="profile-info">
+          <strong>Administrator</strong>
+          <small>Store Manager</small>
+        </div>
+      </div>
+
+      <a routerLink="/admin-login" class="logout-link">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <div>
+        <span class="header-eyebrow">CAFE MANAGEMENT</span>
+        <h1>Dashboard</h1>
+        <p>Here's what's happening with your cafe today.</p>
+      </div>
+
+      <div class="header-right">
+        <div class="today-date">
+          <mat-icon>calendar_today</mat-icon>
+          <span>22 December 2026</span>
+        </div>
+
+        <div class="header-avatar">A</div>
+      </div>
+    </header>
+
+    <!-- Welcome Banner -->
+    <section class="welcome-banner">
+      <div class="welcome-content">
+        <span>WELCOME BACK, ADMIN</span>
+        <h2>Your cafe is brewing something great!</h2>
+        <p>Keep track of your orders, revenue and cafe performance.</p>
+      </div>
+
+      <div class="welcome-icon">
+        <mat-icon>coffee</mat-icon>
+      </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+
+      <div class="stat-card" *ngFor="let stat of stats">
+        <div class="stat-top">
+          <div class="stat-icon" [ngClass]="stat.class">
+            <mat-icon>{{ stat.icon }}</mat-icon>
+          </div>
+          <span class="stat-change">{{ stat.change }}</span>
+        </div>
+
+        <p>{{ stat.title }}</p>
+
+        <h2>
+          <ng-container *ngIf="stat.title === 'Total Revenue'; else normalValue">
+            {{ stat.value | currency:'INR':'symbol':'1.0-0' }}
+          </ng-container>
+          <ng-template #normalValue>{{ stat.value }}</ng-template>
+        </h2>
+
+        <small>{{ stat.description }}</small>
+      </div>
+
+    </section>
+
+    <!-- Sales Chart and Top Products -->
+    <section class="dashboard-content-grid">
+
+      <!-- Sales Overview -->
+      <div class="dashboard-card sales-card">
+        <div class="card-heading">
+          <div>
+            <h3>Sales Overview</h3>
+            <p>Your weekly sales performance</p>
+          </div>
+
+          <span class="period-label">This Week</span>
+        </div>
+
+        <div class="sales-summary">
+          <h2>₹45,890</h2>
+          <span><mat-icon>trending_up</mat-icon> 12.5% vs last week</span>
+        </div>
+
+        <div class="sales-chart">
+          <div class="chart-y-labels">
+            <span>100</span>
+            <span>75</span>
+            <span>50</span>
+            <span>25</span>
+            <span>0</span>
+          </div>
+
+          <div class="chart-area">
+            <div class="chart-grid-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="chart-bars">
+              <div class="bar-column" *ngFor="let sale of salesData">
+                <div class="bar-value">{{ sale.value }}</div>
+                <div class="bar" [style.height.%]="sale.value"></div>
+                <span>{{ sale.day }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Products -->
+      <div class="dashboard-card products-card">
+        <div class="card-heading">
+          <div>
+            <h3>Top Selling Products</h3>
+            <p>Your cafe favourites</p>
+          </div>
+
+          <mat-icon class="heading-icon">trending_up</mat-icon>
+        </div>
+
+        <div class="top-product-list">
+          <div class="top-product" *ngFor="let product of topProducts">
+            <div class="product-symbol">
+              <mat-icon>coffee</mat-icon>
+            </div>
+
+            <div class="product-details">
+              <strong>{{ product.name }}</strong>
+              <small>{{ product.category }} · {{ product.sold }} sold</small>
+            </div>
+
+            <strong class="product-revenue">
+              {{ product.revenue | currency:'INR':'symbol':'1.0-0' }}
+            </strong>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Recent Orders -->
+    <section class="dashboard-card recent-orders-card">
+
+      <div class="card-heading">
+        <div>
+          <h3>Recent Orders</h3>
+          <p>Latest customer orders from your cafe</p>
+        </div>
+
+        <button class="view-all-button" type="button">
+          View All <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ORDER ID</th>
+              <th>CUSTOMER</th>
+              <th>DATE</th>
+              <th>AMOUNT</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let order of recentOrders">
+              <td class="order-id">{{ order.id }}</td>
+              <td class="customer-name">{{ order.customer }}</td>
+              <td>{{ order.date }}</td>
+              <td class="order-amount">
+                {{ order.amount | currency:'INR':'symbol':'1.0-0' }}
+              </td>
+
+              <td>
+                <span class="status-badge" [ngClass]="order.status.toLowerCase()">
+                  {{ order.status }}
+                </span>
+              </td>
+
+              <td>
+                <button class="action-button" type="button" title="View order">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <span>© 2026 Caffeine & Co.</span>
+      <span>Made with <mat-icon>favorite</mat-icon> for coffee lovers</span>
+    </footer>
+
+  </main>
+</div>

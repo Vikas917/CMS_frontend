@@ -1,0 +1,126 @@
+.sidebar-nav {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: linear-gradient(180deg, #fffaf3, #f5e9d9);
+  box-sizing: border-box;
+}
+
+/* Brand Heading */
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 10px 22px;
+  border-bottom: 1px solid #ead8c2;
+  margin-bottom: 12px;
+}
+
+.sidebar-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #a66a3f;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-logo mat-icon {
+  font-size: 25px;
+}
+
+.sidebar-heading h3 {
+  margin: 0;
+  color: #503629;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sidebar-heading p {
+  margin: 4px 0 0;
+  color: #9b8069;
+  font-size: 12px;
+}
+
+/* Section Headings */
+.nav-section-title {
+  padding: 18px 12px 8px;
+  color: #a18a75;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+/* Navigation Items */
+mat-nav-list a[mat-list-item] {
+  height: 46px;
+  margin: 3px 0;
+  border-radius: 10px;
+  color: #594333;
+  transition: all 0.2s ease;
+}
+
+mat-nav-list a[mat-list-item]:hover {
+  background: #f0dfca;
+  transform: translateX(3px);
+}
+
+/* Icon Styling */
+mat-nav-list mat-icon {
+  margin-right: 8px;
+  transition: transform 0.2s ease;
+}
+
+mat-nav-list a:hover mat-icon {
+  transform: scale(1.12);
+}
+
+.icon-home { color: #d18b35; }
+.icon-menu { color: #bd7048; }
+.icon-products { color: #5b9a78; }
+.icon-category { color: #9270bd; }
+.icon-orders { color: #438cb7; }
+.icon-customers { color: #d07891; }
+.icon-reports { color: #599b9a; }
+.icon-settings { color: #8b8176; }
+
+/* Active Navigation */
+mat-nav-list a.active-link {
+  background: #ead1b3;
+  color: #563923;
+  font-weight: 700;
+  border-left: 4px solid #a66a3f;
+}
+
+mat-nav-list a.active-link mat-icon {
+  color: #8a502e;
+}
+
+/* Footer */
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: auto 4px 12px;
+  padding: 14px 10px;
+  background: #ead8c2;
+  border-radius: 12px;
+  color: #714a31;
+}
+
+.sidebar-footer mat-icon {
+  color: #a66a3f;
+}
+
+.sidebar-footer strong {
+  font-size: 11px;
+}
+
+.sidebar-footer p {
+  margin: 4px 0 0;
+  color: #95765d;
+  font-size: 10px;
+}

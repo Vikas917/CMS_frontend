@@ -1,0 +1,185 @@
+<div class="confirmation-page">
+
+    @if (order; as orderDetails) {
+
+    <!-- Success Header -->
+    <section class="success-section">
+
+        <div class="success-icon">
+            <mat-icon>check</mat-icon>
+        </div>
+
+        <span class="eyebrow">ORDER CONFIRMED</span>
+
+        <h1>Thank You for Your <span>Order!</span></h1>
+
+        <p>
+            Your order has been placed successfully.
+            We're preparing something delicious for you!
+        </p>
+
+        <div class="order-id-card">
+            <span>ORDER ID</span>
+            <strong>{{ orderDetails.orderId }}</strong>
+            <small>{{ orderDetails.orderDate }}</small>
+        </div>
+
+    </section>
+
+    <!-- Order Information -->
+    <div class="confirmation-layout">
+
+        <div class="confirmation-main">
+
+            <!-- Order Items -->
+            <section class="confirmation-card">
+
+                <div class="card-heading">
+                    <span class="heading-icon">
+                        <mat-icon>shopping_bag</mat-icon>
+                    </span>
+                    <div>
+                        <h2>Order Summary</h2>
+                        <p>{{ orderDetails.items.length }} different products ordered</p>
+                    </div>
+                </div>
+
+                <div class="ordered-items">
+
+                    @for (item of orderDetails.items; track item.id) {
+
+                    <div class="ordered-item">
+
+                        <img [src]="item.image" [alt]="item.name">
+
+                        <div class="item-info">
+                            <strong>{{ item.name }}</strong>
+                            <small>Quantity: {{ item.quantity }}</small>
+                        </div>
+
+                        <strong class="item-amount">
+                            ₹{{ (item.price * item.quantity).toFixed(2) }}
+                        </strong>
+
+                    </div>
+
+                    }
+
+                </div>
+
+            </section>
+
+            <!-- Delivery Details -->
+            <section class="confirmation-card">
+
+                <div class="card-heading">
+                    <span class="heading-icon">
+                        <mat-icon>location_on</mat-icon>
+                    </span>
+                    <div>
+                        <h2>Delivery Details</h2>
+                        <p>Your order will be delivered to</p>
+                    </div>
+                </div>
+
+                <div class="delivery-info">
+                    <strong>{{ orderDetails.customer.fullName }}</strong>
+                    <p>{{ orderDetails.customer.phone }}</p>
+                    <p>{{ orderDetails.customer.email }}</p>
+
+                    <p>
+                        {{ orderDetails.customer.address }},
+                        {{ orderDetails.customer.city }} -
+                        {{ orderDetails.customer.pincode }}
+                    </p>
+
+                    @if (orderDetails.customer.landmark) {
+                    <p>Landmark: {{ orderDetails.customer.landmark }}</p>
+                    }
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Bill Summary -->
+        <aside class="confirmation-summary">
+
+            <span class="eyebrow">PAYMENT DETAILS</span>
+            <h2>Bill Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>₹{{ orderDetails.subtotal.toFixed(2) }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>CGST (2.5%)</span>
+                <strong>₹{{ orderDetails.cgst.toFixed(2) }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>SGST (2.5%)</span>
+                <strong>₹{{ orderDetails.sgst.toFixed(2) }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Charge</span>
+                <strong>₹{{ orderDetails.deliveryCharge.toFixed(2) }}</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="final-total">
+                <span>Total Paid / Payable</span>
+                <strong>₹{{ orderDetails.total.toFixed(2) }}</strong>
+            </div>
+
+            <div class="payment-status">
+                <mat-icon>payments</mat-icon>
+                <div>
+                    <strong>{{ orderDetails.paymentMethod }}</strong>
+                    <small>
+                        {{ orderDetails.paymentMethod === 'Cash on Delivery'
+                        ? 'Payment pending on delivery'
+                        : 'Payment status to be verified' }}
+                    </small>
+                </div>
+            </div>
+
+            <div class="thank-you-note">
+                <mat-icon>local_cafe</mat-icon>
+                <p>Every order is made with love. Thank you for choosing us!</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="confirmation-actions">
+
+        <a routerLink="/our-menu" class="continue-button">
+            <mat-icon>restaurant_menu</mat-icon>
+            Continue Shopping
+        </a>
+
+        <button class="download-bill-button" (click)="generateBillPdf()">
+            <mat-icon>download</mat-icon>
+            Download Bill
+        </button>
+
+    </div>
+
+    } @else {
+
+    <section class="missing-order">
+        <mat-icon>receipt_long</mat-icon>
+        <h2>Order Details Not Found</h2>
+        <p>Please place an order to view your confirmation.</p>
+        <a routerLink="/our-menu">Explore Our Menu</a>
+    </section>
+
+    }
+
+</div>

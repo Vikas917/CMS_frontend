@@ -1,0 +1,79 @@
+<div class="sidebar-nav">
+
+  <!-- Sidebar Brand -->
+  <div class="sidebar-heading">
+    <div class="sidebar-logo">
+      <mat-icon>local_cafe</mat-icon>
+    </div>
+    <div>
+      <h3>Cafe Manager</h3>
+      <p>Manage your cafe</p>
+    </div>
+  </div>
+
+  <mat-nav-list>
+
+    <!-- Overview -->
+    <div class="nav-section-title">OVERVIEW</div>
+
+    <a mat-list-item routerLink="/home" routerLinkActive="active-link">
+      <mat-icon matListItemIcon class="icon-home">home</mat-icon>
+      <span matListItemTitle>Home</span>
+    </a>
+
+    <!-- Menu -->
+    <div class="nav-section-title">MENU MANAGEMENT</div>
+
+    <a mat-list-item routerLink="/best-seller" routerLinkActive="active-link">
+      <mat-icon matListItemIcon class="icon-menu">restaurant_menu</mat-icon>
+      <span matListItemTitle>Best Sellers</span>
+    </a>
+
+    <a mat-list-item routerLink="/products" routerLinkActive="active-link">
+      <mat-icon matListItemIcon class="icon-products">inventory_2</mat-icon>
+      <span matListItemTitle>Products</span>
+    </a>
+
+    <a mat-list-item routerLink="/categories" routerLinkActive="active-link">
+      <mat-icon matListItemIcon class="icon-category">category</mat-icon>
+      <span matListItemTitle>Categories</span>
+    </a>
+
+    <!-- Orders -->
+    <div class="nav-section-title">SALES & ORDERS</div>
+
+    <a mat-list-item routerLink="/orders" routerLinkActive="active-link">
+      <mat-icon matListItemIcon class="icon-orders">receipt_long</mat-icon>
+      <span matListItemTitle>Orders</span>
+    </a>
+
+    <a mat-list-item routerLink="/customers" routerLinkActive="active-link">
+      <mat-icon matListItemIcon class="icon-customers">groups</mat-icon>
+      <span matListItemTitle>Customers</span>
+    </a>
+
+    <!-- Business -->
+    <div class="nav-section-title">BUSINESS</div>
+
+    <a mat-list-item routerLink="/reports" routerLinkActive="active-link">
+      <mat-icon matListItemIcon class="icon-reports">bar_chart</mat-icon>
+      <span matListItemTitle>Reports & Analytics</span>
+    </a>
+
+    <a mat-list-item routerLink="/settings" routerLinkActive="active-link">
+      <mat-icon matListItemIcon class="icon-settings">settings</mat-icon>
+      <span matListItemTitle>Settings</span>
+    </a>
+
+  </mat-nav-list>
+
+  <!-- Sidebar Footer -->
+  <div class="sidebar-footer">
+    <mat-icon>coffee</mat-icon>
+    <div>
+      <strong>Good Food. Great Mood.</strong>
+      <p>Made for your cafe ❤️</p>
+    </div>
+  </div>
+
+</div>

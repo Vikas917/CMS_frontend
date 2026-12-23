@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { Signup } from '../signup/signup';
+import { Signup } from '../auth/signup/signup';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { BestSeller } from "../best-seller/best-seller";
 import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [BestSeller, MatIconModule],
+  imports: [MatIconModule, RouterModule],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -22,5 +23,11 @@ export class Home implements OnInit {
     dialogConfig.width = '550px';
     this.dialog.open(Signup, dialogConfig);
   }
+  scrollToTop(): void {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
 
 }

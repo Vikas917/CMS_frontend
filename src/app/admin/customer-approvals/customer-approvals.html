@@ -1,0 +1,302 @@
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <mat-icon>local_cafe</mat-icon>
+      </div>
+      <div>
+        <h2>Caffeine <span>& Co.</span></h2>
+        <small>ADMIN PANEL</small>
+      </div>
+    </div>
+
+    <div class="sidebar-label">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+
+      <a routerLink="/admin-dashboard" class="nav-item">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+
+      <a class="nav-item">
+        <mat-icon>shopping_bag</mat-icon>
+        <span>Orders</span>
+      </a>
+
+      <a class="nav-item">
+        <mat-icon>restaurant_menu</mat-icon>
+        <span>Products</span>
+      </a>
+
+      <a routerLink="/admin-customers"
+         routerLinkActive="active"
+         class="nav-item">
+        <mat-icon>how_to_reg</mat-icon>
+        <span>Customer Approvals</span>
+      </a>
+
+      <a class="nav-item">
+        <mat-icon>bar_chart</mat-icon>
+        <span>Analytics</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="admin-profile">
+        <div class="profile-avatar">A</div>
+        <div class="profile-info">
+          <strong>Administrator</strong>
+          <small>Store Manager</small>
+        </div>
+      </div>
+
+      <button class="logout-link" type="button" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <span class="header-eyebrow">CAFE MANAGEMENT</span>
+        <h1>Customer Approvals</h1>
+        <p>Manage customer registrations and account access.</p>
+      </div>
+
+      <div class="header-right">
+        <button class="refresh-button"
+                type="button"
+                (click)="loadCustomers()"
+                [disabled]="loading">
+          <mat-icon>refresh</mat-icon>
+          Refresh
+        </button>
+
+        <div class="header-avatar">A</div>
+      </div>
+    </header>
+
+    <!-- Welcome Banner -->
+    <section class="welcome-banner">
+      <div class="welcome-content">
+        <span>CUSTOMER MANAGEMENT</span>
+        <h2>Every great experience starts with a welcome!</h2>
+        <p>Review registrations and approve customers to access your cafe.</p>
+      </div>
+
+      <div class="welcome-icon">
+        <mat-icon>groups</mat-icon>
+      </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon orders">
+          <mat-icon>group</mat-icon>
+        </div>
+        <p>Total Customers</p>
+        <h2>{{ customers.length }}</h2>
+        <small>Registered accounts</small>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon pending">
+          <mat-icon>pending_actions</mat-icon>
+        </div>
+        <p>Pending Approvals</p>
+        <h2>{{ pendingCount }}</h2>
+        <small>Awaiting approval</small>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon approved">
+          <mat-icon>verified_user</mat-icon>
+        </div>
+        <p>Approved Customers</p>
+        <h2>{{ approvedCount }}</h2>
+        <small>Active accounts</small>
+      </div>
+
+    </section>
+
+    <!-- Customer Table -->
+    <section class="dashboard-card customer-table-card">
+
+      <div class="card-heading">
+        <div>
+          <h3>Customer Registrations</h3>
+          <p>Review and manage registered customers.</p>
+        </div>
+      </div>
+
+      <!-- Search and Filters -->
+      <div class="table-controls">
+
+        <div class="search-box">
+          <mat-icon>search</mat-icon>
+
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="Search by name, email or phone">
+        </div>
+
+        <div class="filter-buttons">
+          <button
+            type="button"
+            [class.selected]="selectedFilter === 'all'"
+            (click)="selectedFilter = 'all'">
+            All
+          </button>
+
+          <button
+            type="button"
+            [class.selected]="selectedFilter === 'pending'"
+            (click)="selectedFilter = 'pending'">
+            Pending
+          </button>
+
+          <button
+            type="button"
+            [class.selected]="selectedFilter === 'approved'"
+            (click)="selectedFilter = 'approved'">
+            Approved
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Messages -->
+      <div class="message success-message" *ngIf="successMessage">
+        <mat-icon>check_circle</mat-icon>
+        {{ successMessage }}
+      </div>
+
+      <div class="message error-message" *ngIf="errorMessage">
+        <mat-icon>error_outline</mat-icon>
+        {{ errorMessage }}
+      </div>
+
+      <!-- Loading -->
+      <div class="empty-state" *ngIf="loading">
+        <mat-icon>hourglass_empty</mat-icon>
+        <p>Loading customer registrations...</p>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrapper" *ngIf="!loading">
+
+        <table>
+          <thead>
+            <tr>
+              <th>CUSTOMER</th>
+              <th>EMAIL</th>
+              <th>CONTACT NUMBER</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let customer of filteredCustomers">
+
+              <td>
+                <div class="customer-info">
+                  <div class="customer-avatar">
+                    {{ customer.name?.charAt(0)?.toUpperCase() }}
+                  </div>
+                  <strong>{{ customer.name }}</strong>
+                </div>
+              </td>
+
+              <td>{{ customer.email }}</td>
+
+              <td>{{ customer.contactNumber }}</td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [class.approved]="customer.status?.toLowerCase() === 'true'"
+                  [class.pending]="customer.status?.toLowerCase() !== 'true'">
+
+                  <mat-icon>
+                    {{ customer.status?.toLowerCase() === 'true'
+                      ? 'check_circle'
+                      : 'schedule' }}
+                  </mat-icon>
+
+                  {{ customer.status?.toLowerCase() === 'true'
+                    ? 'Approved'
+                    : 'Pending' }}
+
+                </span>
+              </td>
+
+              <td>
+
+                <button
+                  *ngIf="customer.status?.toLowerCase() !== 'true'"
+                  class="approve-button"
+                  type="button"
+                  [disabled]="updatingId !== null"
+                  (click)="updateCustomerStatus(customer, 'true')">
+
+                  <mat-icon>check</mat-icon>
+                  {{ updatingId === customer.id ? 'Updating...' : 'Approve' }}
+
+                </button>
+
+                <button
+                  *ngIf="customer.status?.toLowerCase() === 'true'"
+                  class="deactivate-button"
+                  type="button"
+                  [disabled]="updatingId !== null"
+                  (click)="updateCustomerStatus(customer, 'false')">
+
+                  <mat-icon>block</mat-icon>
+                  Deactivate
+
+                </button>
+
+              </td>
+
+            </tr>
+
+            <tr *ngIf="filteredCustomers.length === 0">
+              <td colspan="5" class="no-results">
+                <mat-icon>person_search</mat-icon>
+                <p>No customers found.</p>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <span>© 2026 Caffeine & Co.</span>
+      <span>Made with <mat-icon>favorite</mat-icon> for coffee lovers</span>
+    </footer>
+
+  </main>
+
+</div>

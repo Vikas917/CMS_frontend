@@ -1,6 +1,132 @@
-<button [matMenuTriggerFor]="profile" mat-icon-button class="m-r-5">
-    <mat-icon>account_circle</mat-icon>
-</button>
-<mat-menu #profile="matMenu" class="mymegamenu">
 
-</mat-menu>
+<div class="header-profile">
+
+  <!-- Search -->
+  <div class="search-container" [class.search-open]="showSearch">
+
+    @if (showSearch) {
+      <div class="search-input-wrapper">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search coffee, pizza, biryani..."
+          [(ngModel)]="searchText"
+          (keyup.enter)="searchProducts()"
+          autofocus />
+
+        @if (searchText.trim()) {
+          <div class="search-suggestions">
+
+            @if (filteredSuggestions.length > 0) {
+              @for (product of filteredSuggestions; track product.id) {
+                <button
+                  class="search-suggestion"
+                  (click)="selectProduct(product)">
+
+                  <img [src]="product.image" [alt]="product.name">
+
+                  <span class="suggestion-details">
+                    <strong>{{ product.name }}</strong>
+                    <small>{{ product.category }}</small>
+                  </span>
+
+                  <strong class="suggestion-price">
+                    ₹{{ product.price }}
+                  </strong>
+
+                </button>
+              }
+            } @else {
+              <div class="no-suggestions">
+                <mat-icon>search_off</mat-icon>
+                <span>No matching products found</span>
+              </div>
+            }
+
+          </div>
+        }
+      </div>
+    }
+
+    <button
+      mat-icon-button
+      class="header-icon-button"
+      (click)="toggleSearch()"
+      aria-label="Search">
+
+      <mat-icon>{{ showSearch ? 'close' : 'search' }}</mat-icon>
+    </button>
+
+  </div>
+
+  <!-- Cart -->
+  <button class="header-icon-button cart-button" routerLink="/cart">
+    <mat-icon>shopping_bag</mat-icon>
+
+    @if (cartCount > 0) {
+      <span class="cart-badge">{{ cartCount }}</span>
+    }
+  </button>
+
+  <!-- Profile Trigger -->
+  <button
+    mat-button
+    [matMenuTriggerFor]="profile"
+    class="profile-button">
+
+    <span class="profile-avatar">
+      <mat-icon>person</mat-icon>
+    </span>
+
+  </button>
+
+  <!-- Profile Dropdown -->
+  <mat-menu
+    #profile="matMenu"
+    class="mymegamenu"
+    xPosition="before"
+    yPosition="below">
+
+    <!-- Welcome Header -->
+    <div class="profile-menu-header">
+      <span class="menu-avatar">
+        <mat-icon>person</mat-icon>
+      </span>
+
+      <span class="profile-menu-text">
+        <strong>Welcome!</strong>
+        <small>Welcome to our cafe</small>
+      </span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Create Account -->
+    <button mat-menu-item class="profile-menu-item" routerLink="/signup">
+      <mat-icon class="signup-icon">person_add</mat-icon>
+      <span>Create Account</span>
+    </button>
+
+    <!-- Customer Login -->
+    <button mat-menu-item class="profile-menu-item" routerLink="/login">
+      <mat-icon class="login-icon">login</mat-icon>
+      <span>Customer Login</span>
+    </button>
+
+    <!-- Admin Login -->
+    <button mat-menu-item class="profile-menu-item" routerLink="/admin-login">
+      <mat-icon class="admin-icon">admin_panel_settings</mat-icon>
+      <span>Admin Login</span>
+      <span class="admin-tag">ADMIN</span>
+    </button>
+
+    <mat-divider></mat-divider>
+
+    <!-- Footer -->
+    <div class="dropdown-footer">
+      Good Food. Great Mood.
+    </div>
+
+  </mat-menu>
+
+</div>

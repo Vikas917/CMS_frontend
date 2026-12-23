@@ -1,18 +1,281 @@
-<div class="bg-image"></div>
-<app-best-seller></app-best-seller>
 
-<div class="wrapper sticky">
-  <nav class="navbar-fixed-top">
-    <a href="#" class="logo">
-      <mat-icon>storefront</mat-icon> Cafe Management System
-    </a>
-    <ul>
-      <li>
-        <a (click)="handleSignUpAction()">Sign Up</a>
-      </li>
-    </ul>
-  </nav>
-</div>
-<div class="footer" id="signup">
-  <h2>All right reserved @BTech Days</h2>
+<div class="home-page">
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85"
+        alt="Beautiful coffee shop interior"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow">
+        <span class="eyebrow-line"></span>
+        YOUR DAILY DOSE OF HAPPINESS
+      </span>
+
+      <h1>
+        A Little Coffee.<br />
+        A Lot of <span>Happiness.</span>
+      </h1>
+
+      <p>
+        Discover delicious flavours, freshly brewed coffee
+        and memorable moments, all in one place.
+      </p>
+
+      <div class="hero-actions">
+        <button class="primary-btn" routerLink="/best-seller">
+          Explore Our Menu
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+        <button class="secondary-btn" (click)="handleSignUpAction()">
+          Create Account
+        </button>
+      </div>
+
+      <div class="hero-note">
+        <mat-icon>coffee</mat-icon>
+        <span>Freshly prepared. Served with love.</span>
+      </div>
+    </div>
+
+    <div class="hero-bottom-label">
+      <span>GOOD FOOD</span>
+      <span class="label-dot"></span>
+      <span>GREAT MOOD</span>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="intro-section">
+    <div class="intro-label">WELCOME TO OUR CAFE</div>
+
+    <h2>
+      More Than Just Coffee.<br />
+      <span>It's an Experience.</span>
+    </h2>
+
+    <p>
+      From your favourite morning coffee to delicious bites throughout
+      the day, discover a place where every flavour brings a smile.
+    </p>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-label">EXPLORE OUR COLLECTION</span>
+        <h2>Something for Every Craving</h2>
+      </div>
+
+      <button class="text-link" routerLink="/best-seller">
+        View Menu <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-card">
+        <img
+          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=85"
+          alt="Freshly brewed coffee"
+        />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <span>01 / BREWED FRESH</span>
+          <h3>Coffee</h3>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img
+          src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85"
+          alt="Fresh pizza"
+        />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <span>02 / MADE WITH LOVE</span>
+          <h3>Pizza & Snacks</h3>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img
+          src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=85"
+          alt="Delicious desserts"
+        />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <span>03 / SWEET MOMENTS</span>
+          <h3>Desserts</h3>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img
+          src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85"
+          alt="Iced coffee"
+        />
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <span>04 / REFRESH YOUR DAY</span>
+          <h3>Cold Beverages</h3>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <div class="featured-heading">
+      <span class="section-label">HANDPICKED FOR YOU</span>
+      <h2>Our Customer Favourites</h2>
+      <p>The flavours everyone keeps coming back for.</p>
+    </div>
+
+    <div class="featured-grid">
+
+      <article class="product-card">
+        <div class="product-image">
+          <img
+            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85"
+            alt="Delicious pizza"
+          />
+          <span class="product-tag">CUSTOMER FAVOURITE</span>
+        </div>
+        <div class="product-info">
+          <span class="product-category">FRESHLY BAKED</span>
+          <h3>Classic Pizza</h3>
+          <p>A delicious combination of fresh toppings and melted cheese.</p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-image">
+          <img
+            src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85"
+            alt="Freshly brewed coffee"
+          />
+          <span class="product-tag">POPULAR CHOICE</span>
+        </div>
+        <div class="product-info">
+          <span class="product-category">BREWED WITH CARE</span>
+          <h3>Classic Coffee</h3>
+          <p>Rich aroma and smooth flavour in every single cup.</p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-image">
+          <img
+            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85"
+            alt="Chocolate cake"
+          />
+          <span class="product-tag">SWEET FAVOURITE</span>
+        </div>
+        <div class="product-info">
+          <span class="product-category">MADE TO DELIGHT</span>
+          <h3>Chocolate Dessert</h3>
+          <p>A rich and delightful treat for your sweet cravings.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="featured-action">
+      <button class="primary-btn" routerLink="/best-seller">
+        Discover All Best Sellers
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </section>
+
+  <!-- Promotional Banner -->
+  <section class="story-section">
+    <div class="story-image">
+      <img
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85"
+        alt="Coffee being prepared"
+      />
+    </div>
+
+    <div class="story-content">
+      <span class="section-label">MADE WITH PASSION</span>
+      <h2>Every Cup Has<br />A <span>Story.</span></h2>
+      <p>
+        We believe the best moments begin with good food,
+        great coffee and even better company. Come discover
+        your next favourite.
+      </p>
+
+      <button class="story-btn" routerLink="/best-seller">
+        Explore the Menu <mat-icon>east</mat-icon>
+      </button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <div class="featured-heading">
+      <span class="section-label">THE CAFE EXPERIENCE</span>
+      <h2>Good Things, Every Time.</h2>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>local_cafe</mat-icon>
+        </div>
+        <h3>Freshly Prepared</h3>
+        <p>Delicious food and beverages made fresh for you.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>favorite</mat-icon>
+        </div>
+        <h3>Made With Love</h3>
+        <p>Every order deserves care, quality and attention.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <mat-icon>restaurant_menu</mat-icon>
+        </div>
+        <h3>Something for Everyone</h3>
+        <p>Explore a variety of flavours for every craving.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="home-footer">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <mat-icon>local_cafe</mat-icon>
+      </div>
+      <div>
+        <h3>Cafe Management</h3>
+        <p>Good Food. Great Mood.</p>
+      </div>
+    </div>
+
+    <p class="footer-copy">
+      © 2026 Cafe Management System. All rights reserved.
+    </p>
+
+    <button class="back-to-top" (click)="scrollToTop()" aria-label="Back to top">
+      <mat-icon>keyboard_arrow_up</mat-icon>
+    </button>
+  </footer>
+
 </div>
